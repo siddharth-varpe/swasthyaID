@@ -1,0 +1,50 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Workers can only read/write their OWN record
+    match /workers/{healthId} {
+      allow read: if request.auth != null && 
+        (resource.data.uid == request.auth.uid || isDoctor() || isAdmin());
+      allow create: if request.auth != null;
+      allow update: if request.auth != null && 
+        (resource.data.uid == request.auth.uid || isDoctor() || isAdmin());
+    }
+
+    // Medical records: doctors write, workers read own, admins read all
+    match /medical_records/{recordId} {
+      allow read: if request.auth != null && 
+        (isWorkerOwner(resource.data.workerId) || isDoctor() || isAdmin());
+      allow create, update: if request.auth != null && isDoctor();
+      allow delete: if isAdmin();
+    }
+
+    match /vaccinations/{vaccinationId} {
+      allow read: if request.auth != null && 
+        (isWorkerOwner(resource.data.workerId) || isDoctor() || isAdmin());
+      allow write: if request.auth != null && isDoctor();
+    }
+
+    match /doctors/{doctorId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null && 
+        (resource.data.uid == request.auth.uid || isAdmin());
+    }
+
+    match /disease_reports/{reportId} {
+      allow read: if request.auth != null && isAdmin();
+      allow write: if isAdmin();
+    }
+
+    function isDoctor() {
+      return exists(/databases/$(database)/documents/doctors/$(request.auth.uid));
+    }
+    function isAdmin() {
+      return exists(/databases/$(database)/documents/admin_users/$(request.auth.uid));
+    }
+    function isWorkerOwner(workerId) {
+      return get(/databases/$(database)/documents/workers/$(workerId)).data.uid == request.auth.uid;
+    }
+  }
+}

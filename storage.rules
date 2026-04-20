@@ -1,0 +1,15 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /medical_documents/{userId}/{allPaths=**} {
+      // Only authenticated users can upload
+      allow write: if request.auth != null;
+      // Users can read documents connected to their patient folder, Doctors also have global access here
+      allow read: if request.auth != null && (request.auth.uid == userId || exists(/databases/$(database)/documents/doctors/$(request.auth.uid)));
+    }
+    
+    match /public_assets/{allPaths=**} {
+      allow read: if true;
+    }
+  }
+}
