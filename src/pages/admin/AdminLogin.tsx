@@ -3,8 +3,8 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '../../components/ui/card';
-import { HeartPulse, ArrowLeft, ShieldCheck } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardFooter } from '../../components/ui/card';
+import { ArrowLeft, ShieldCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function AdminLogin() {
@@ -37,10 +37,10 @@ export default function AdminLogin() {
           </div>
         </div>
         <h2 className="mt-6 text-center text-3xl font-heading font-extrabold text-textPrimary">
-          State Administrator
+          National Administrator
         </h2>
         <p className="mt-2 text-center text-sm text-textMuted font-body">
-          Health Department Authentication
+          National Health Department Authentication
         </p>
       </motion.div>
 
@@ -53,7 +53,7 @@ export default function AdminLogin() {
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <label className="text-sm font-medium leading-none font-body">Secure Email</label>
-                <Input type="email" placeholder="admin@kerala.gov.in" value={email} onChange={e => setEmail(e.target.value)} required />
+                <Input type="email" placeholder="admin@india.gov.in" value={email} onChange={e => setEmail(e.target.value)} required />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium leading-none font-body">Master Password</label>

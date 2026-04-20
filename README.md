@@ -1,4 +1,4 @@
-# 🏥 SwasthyaID: Digital Health Record for Migrant Workers
+# 🏥 SwasthyaID: National Digital Health Record
 
 ![SwasthyaID Banner Placeholder](https://via.placeholder.com/1200x400.png?text=SwasthyaID+Platform)
 
@@ -8,7 +8,7 @@
 [![Gemini](https://img.shields.io/badge/AI-Google_Gemini-blueviolet.svg)](https://deepmind.google/technologies/gemini/)
 
 ## ⚠️ Problem Statement
-Over 4.8 million migrant workers reside in Kerala, India. They frequently move between work sites, resulting in fragmented medical histories. Without a persistent digital identity, they face challenges in receiving consistent healthcare, particularly across language barriers.
+Over 1.4 billion citizens reside in India. Without a persistent digital identity, citizens face challenges in receiving consistent healthcare when traveling across state borders, particularly across language barriers.
 
 ## 💡 Solution Overview
 SwasthyaID provides a persistent digital health passport anchored securely to a minimal Aadhaar footprint. 
@@ -55,14 +55,14 @@ SwasthyaID provides a persistent digital health passport anchored securely to a 
    \`\`\`
 
 ## 🛠 Features Matrix
-- 🪪 **Worker Passport**: Unique `MI3946` ID + OTP Auth.
+- 🪪 **Citizen Passport**: Unique `MI3946` ID + OTP Auth.
 - 💬 **Gemini Health Assistant**: Voice-ready NLP chatbot for medical records.
-- 📊 **Government Outbreak Map**: Recharts & Leaflet based analytics for disease surveillance.
+- 📊 **National Outbreak Map**: Recharts & Leaflet based analytics for disease surveillance.
 - 📱 **Progressive Web App**: Offline caching strategies for critical medical data.
 
 ## 🔐 Security Standards
-Complies with HIPAA via strict Firestore Role-Based Access Controls (RBAC). No raw Aadhaar numerical data ever exported or retrieved without masked verification.
+Complies with HIPAA and National Policy via strict Firestore Role-Based Access Controls (RBAC). No raw Aadhaar numerical data ever exported or retrieved without masked verification.
 
 ## 👥 Credits
-Built by Siddharth Varpe under the State Health Implementation Program.
+Built by Siddharth Varpe under the National Health Implementation Program.
 License: MIT.

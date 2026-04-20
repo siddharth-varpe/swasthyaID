@@ -1,19 +1,18 @@
-import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card';
-import { Map, AlertTriangle, Users, FileBarChart, LogOut, ArrowRight, Activity, Syringe, CloudRain } from 'lucide-react';
+import { AlertTriangle, Users, FileBarChart, LogOut, ArrowRight, Activity, Syringe, CloudRain } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, AreaChart, Area, CartesianGrid, PieChart, Pie, Cell } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, AreaChart, Area, CartesianGrid } from 'recharts';
 
 // Mock Data
 const districtData = [
-  { name: 'EKM', workers: 1400 },
-  { name: 'TVM', workers: 850 },
-  { name: 'TSR', workers: 700 },
-  { name: 'KKD', workers: 600 },
-  { name: 'MLP', workers: 550 },
-  { name: 'KNR', workers: 400 },
+  { name: 'MH', workers: 1400 },
+  { name: 'UP', workers: 850 },
+  { name: 'DL', workers: 700 },
+  { name: 'BR', workers: 600 },
+  { name: 'WB', workers: 550 },
+  { name: 'KA', workers: 400 },
 ];
 
 const diseaseTrendData = [
@@ -24,15 +23,7 @@ const diseaseTrendData = [
   { week: 'W5', cases: 180 },
 ];
 
-const originData = [
-  { name: 'West Bengal', value: 45 },
-  { name: 'Uttar Pradesh', value: 20 },
-  { name: 'Assam', value: 15 },
-  { name: 'Bihar', value: 10 },
-  { name: 'Odisha', value: 10 },
-];
 
-const COLORS = ['#1B6CA8', '#F4A024', '#16A34A', '#8B5CF6', '#F43F5E'];
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
@@ -53,7 +44,7 @@ export default function AdminDashboard() {
             <span className="font-heading font-bold text-xl tracking-tight">SwasthyaID Admin Center</span>
           </div>
           <div className="flex items-center space-x-6 text-sm font-medium">
-            <span className="hidden md:inline px-3 py-1 bg-white/10 rounded-full">Kerala Dept of Health</span>
+            <span className="hidden md:inline px-3 py-1 bg-white/10 rounded-full">Ministry of Health & Family Welfare</span>
             <button onClick={handleLogout} className="text-slate-300 hover:text-white flex items-center space-x-1 transition-colors">
               <LogOut className="w-4 h-4" /> <span>Logout</span>
             </button>
@@ -67,7 +58,7 @@ export default function AdminDashboard() {
           <AlertTriangle className="text-danger w-8 h-8 flex-shrink-0" />
           <div className="flex-1">
             <h4 className="font-bold text-danger text-lg">AI Outbreak Alert: Elevated Dengue Cases</h4>
-            <p className="text-sm text-danger/80 mt-1 sm:mt-0">The predictive model detected a 42% spike in Dengue and Viral Fever symptoms reported in Ernakulam district (Aluva sector) over the last 72 hours.</p>
+            <p className="text-sm text-danger/80 mt-1 sm:mt-0">The predictive model detected a 42% spike in Dengue and Viral Fever symptoms reported in Delhi (South sector) over the last 72 hours.</p>
           </div>
           <button className="hidden sm:inline-flex bg-danger text-white px-4 py-2 rounded-lg text-sm font-bold shadow hover:bg-danger/90 whitespace-nowrap">View Report File</button>
         </motion.div>
@@ -76,7 +67,7 @@ export default function AdminDashboard() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <Card className="border-l-4 border-l-primary">
             <CardHeader className="pb-2 pt-4 px-4 flex flex-row items-center justify-between space-y-0">
-              <CardTitle className="text-sm font-medium text-textMuted">Total Workers</CardTitle>
+              <CardTitle className="text-sm font-medium text-textMuted">Total Citizens</CardTitle>
               <Users className="h-4 w-4 text-primary" />
             </CardHeader>
             <CardContent className="px-4 pb-4">
@@ -111,7 +102,7 @@ export default function AdminDashboard() {
             </CardHeader>
             <CardContent className="px-4 pb-4">
               <div className="text-3xl font-bold text-danger">3</div>
-              <p className="text-xs text-textMuted mt-1">EKM, TSR, KNR</p>
+              <p className="text-xs text-textMuted mt-1">MH, DL, UP</p>
             </CardContent>
           </Card>
         </div>
@@ -145,7 +136,7 @@ export default function AdminDashboard() {
           
           <Card>
             <CardHeader>
-              <CardTitle>Workers by District (Top 6)</CardTitle>
+              <CardTitle>Citizens by State (Top 6)</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="h-72 w-full">
@@ -172,7 +163,7 @@ export default function AdminDashboard() {
                 <table className="w-full text-sm text-left">
                   <thead className="text-xs text-textMuted uppercase bg-slate-50 border-b">
                     <tr>
-                      <th className="px-4 py-3">District</th>
+                      <th className="px-4 py-3">State</th>
                       <th className="px-4 py-3">Disease</th>
                       <th className="px-4 py-3 text-right">Reported Cases</th>
                       <th className="px-4 py-3">Severity</th>
@@ -181,21 +172,21 @@ export default function AdminDashboard() {
                   </thead>
                   <tbody>
                     <tr className="border-b hover:bg-slate-50/50">
-                      <td className="px-4 py-3 font-medium">Ernakulam</td>
+                      <td className="px-4 py-3 font-medium">Delhi</td>
                       <td className="px-4 py-3">Dengue</td>
                       <td className="px-4 py-3 text-right font-mono font-bold text-danger">210</td>
                       <td className="px-4 py-3"><span className="px-2 py-1 bg-danger/10 text-danger rounded text-xs font-bold">HIGH</span></td>
                       <td className="px-4 py-3 text-textMuted">2 hours ago</td>
                     </tr>
                     <tr className="border-b hover:bg-slate-50/50">
-                      <td className="px-4 py-3 font-medium">Thrissur</td>
+                      <td className="px-4 py-3 font-medium">Maharashtra</td>
                       <td className="px-4 py-3">Viral Fever</td>
                       <td className="px-4 py-3 text-right font-mono">145</td>
                       <td className="px-4 py-3"><span className="px-2 py-1 bg-accent/10 text-accent rounded text-xs font-bold">MEDIUM</span></td>
                       <td className="px-4 py-3 text-textMuted">5 hours ago</td>
                     </tr>
                     <tr className="hover:bg-slate-50/50">
-                      <td className="px-4 py-3 font-medium">Kannur</td>
+                      <td className="px-4 py-3 font-medium">Karnataka</td>
                       <td className="px-4 py-3">Typhoid</td>
                       <td className="px-4 py-3 text-right font-mono">34</td>
                       <td className="px-4 py-3"><span className="px-2 py-1 bg-success/10 text-success rounded text-xs font-bold">LOW</span></td>

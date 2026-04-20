@@ -15,9 +15,9 @@ const seedData = async () => {
 
   // 1. Seed Workers
   const workers = [
-    { healthId: "MI3946", name: "Mohammed Imran", aadhaarLast4: "3946", district: "Ernakulam", origin: "West Bengal", blood: "B+", language: "bn", uid: "worker-uid-1" },
-    { healthId: "MI2946", name: "Minhaj Islam", aadhaarLast4: "2946", district: "Thrissur", origin: "Uttar Pradesh", blood: "O+", language: "hi", uid: "worker-uid-2" },
-    { healthId: "MI6401", name: "Mihail Patra", aadhaarLast4: "6401", district: "Kozhikode", origin: "Odisha", blood: "A+", language: "ml", uid: "worker-uid-3" },
+    { healthId: "MI3946", name: "Mohammed Imran", aadhaarLast4: "3946", district: "Mumbai", origin: "Maharashtra", blood: "B+", language: "bn", uid: "worker-uid-1" },
+    { healthId: "MI2946", name: "Minhaj Islam", aadhaarLast4: "2946", district: "Delhi", origin: "Delhi", blood: "O+", language: "hi", uid: "worker-uid-2" },
+    { healthId: "MI6401", name: "Mihail Patra", aadhaarLast4: "6401", district: "Chennai", origin: "Tamil Nadu", blood: "A+", language: "ta", uid: "worker-uid-3" },
   ];
 
   for (const worker of workers) {
@@ -27,9 +27,9 @@ const seedData = async () => {
 
   // 2. Seed Doctors
   const doctors = [
-    { doctorId: "KL-12345-2021", name: "Dr. Sarah Thomas", type: "government", specialization: "General", hospitalName: "Govt Hospital Ernakulam", uid: "doc-uid-1" },
-    { doctorId: "KL-08763-2025", name: "Dr. Ajeesh Kumar", type: "government", specialization: "Pediatrics", hospitalName: "Govt Med College Kozhikode", uid: "doc-uid-2" },
-    { doctorId: "PVTHPTL-123", name: "Dr. Lathika Menon", type: "private", specialization: "ENT", hospitalName: "Sunrise Clinic", uid: "doc-uid-3" },
+    { doctorId: "DL-12345-2021", name: "Dr. Sarah Thomas", type: "government", specialization: "General", hospitalName: "AIIMS Delhi", uid: "doc-uid-1" },
+    { doctorId: "MH-08763-2025", name: "Dr. Ajeesh Kumar", type: "government", specialization: "Pediatrics", hospitalName: "Tata Memorial Mumbai", uid: "doc-uid-2" },
+    { doctorId: "PVTHPTL-123", name: "Dr. Lathika Menon", type: "private", specialization: "ENT", hospitalName: "Sunrise Clinic Bengal", uid: "doc-uid-3" },
   ];
 
   for (const docUser of doctors) {
@@ -38,7 +38,7 @@ const seedData = async () => {
   }
 
   // 3. Seed Admins
-  const admin = { uid: "admin-uid-1", name: "State Health Director", role: "state_admin", district: null };
+  const admin = { uid: "admin-uid-1", name: "National Health Director", role: "national_admin", state: null };
   await setDoc(doc(db, 'admin_users', admin.uid), admin);
   console.log(`Created admin: ${admin.name}`);
 

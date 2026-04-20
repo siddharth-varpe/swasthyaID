@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/card';
 import { User, FileText, Syringe, MapPin, MessageSquareHeart, HeartPulse } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -21,7 +21,7 @@ export default function WorkerDashboard() {
         <div className="container mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center space-x-2">
             <HeartPulse className="h-6 w-6 text-primary" />
-            <span className="font-heading font-bold text-lg text-textPrimary tracking-tight">SwasthyaID Worker</span>
+            <span className="font-heading font-bold text-lg text-textPrimary tracking-tight">SwasthyaID Citizen</span>
           </div>
           <div className="flex items-center space-x-2">
             <div className="w-8 h-8 bg-accent/20 text-accent font-bold rounded-full flex items-center justify-center">MI</div>
@@ -66,13 +66,13 @@ export default function WorkerDashboard() {
                   <h2 className="text-2xl font-heading font-bold text-textPrimary mb-4">My Health Profile</h2>
                   <div className="w-full bg-gradient-hero text-white rounded-xl p-6 shadow-soft relative overflow-hidden">
                     <div className="absolute top-0 right-0 p-4 opacity-20"><HeartPulse className="w-24 h-24" /></div>
-                    <p className="text-xs text-blue-200 mb-1">State of Kerala Digital Health</p>
+                    <p className="text-xs text-blue-200 mb-1">Government of India Digital Health</p>
                     <h4 className="text-2xl font-bold tracking-widest font-mono mb-4">MI3946</h4>
                     <p className="font-bold text-xl">Mohammed Imran</p>
                     <div className="mt-4 grid grid-cols-2 gap-4 text-sm text-blue-100 border-t border-blue-400/30 pt-4">
                       <div><span className="block text-blue-200 text-xs">DOB</span>1992-05-14</div>
                       <div><span className="block text-blue-200 text-xs">Blood Group</span>B+</div>
-                      <div><span className="block text-blue-200 text-xs">District</span>Ernakulam</div>
+                      <div><span className="block text-blue-200 text-xs">State</span>Delhi</div>
                       <div><span className="block text-blue-200 text-xs">Origin</span>West Bengal</div>
                     </div>
                   </div>
@@ -99,7 +99,7 @@ export default function WorkerDashboard() {
                               <CardTitle className="text-lg">Viral Fever</CardTitle>
                               <p className="text-sm text-textMuted">Oct 12, 2024</p>
                             </div>
-                            <div className="px-2 py-1 bg-blue-50 text-primary text-xs font-medium rounded">Govt Hospital Ernakulam</div>
+                            <div className="px-2 py-1 bg-blue-50 text-primary text-xs font-medium rounded">AIIMS Delhi</div>
                           </div>
                         </CardHeader>
                         <CardContent>

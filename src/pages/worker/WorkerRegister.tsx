@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '../../components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '../../components/ui/card';
 import { HeartPulse, ArrowLeft, CheckCircle2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -201,7 +201,7 @@ export default function WorkerRegister() {
             
             <div className="w-full max-w-sm bg-gradient-hero text-white rounded-xl p-6 shadow-soft relative overflow-hidden mb-6 text-left">
               <div className="absolute top-0 right-0 p-4 opacity-20"><HeartPulse className="w-16 h-16" /></div>
-              <p className="text-xs text-blue-200 mb-1">State of Kerala Digital Health</p>
+              <p className="text-xs text-blue-200 mb-1">State of India Digital Health</p>
               <h4 className="text-xl font-bold tracking-widest font-mono mb-4">{healthIdPreview}</h4>
               <p className="font-bold text-lg">{formData.name}</p>
               <p className="text-sm text-blue-100 mt-1">DOB: {formData.dob || 'N/A'}</p>
@@ -224,7 +224,7 @@ export default function WorkerRegister() {
       
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <h2 className="text-center text-3xl font-heading font-extrabold text-textPrimary">Create SwasthyaID</h2>
-        <p className="mt-2 text-center text-sm text-textMuted font-body cursor-default">Register to track your health records digitally</p>
+        <p className="mt-2 text-center text-sm text-textMuted font-body cursor-default">National Citizen Registration Portal</p>
       </div>
 
       <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">

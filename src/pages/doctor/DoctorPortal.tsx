@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../../components/ui/ca
 import { Input } from '../../components/ui/input';
 import { Button } from '../../components/ui/button';
 import { Search, User, FileText, Plus, LogOut, CheckCircle2 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 
@@ -35,7 +35,7 @@ export default function DoctorPortal() {
           <div className="flex items-center space-x-4">
             <div className="flex flex-col">
               <span className="font-heading font-bold text-lg text-textPrimary leading-tight">Dr. Sarah Thomas</span>
-              <span className="text-xs text-textMuted pb-1">General Physician • Govt Hospital Ernakulam</span>
+              <span className="text-xs text-textMuted pb-1">General Physician • Govt Hospital, Delhi</span>
             </div>
             <div className="px-2 py-1 bg-accent/10 border border-accent/20 text-accent text-xs font-bold rounded">GOVT</div>
           </div>
@@ -55,7 +55,7 @@ export default function DoctorPortal() {
               <Input 
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
-                placeholder="Enter Worker's Health ID (e.g., MI3946)" 
+                placeholder="Enter Citizen's Health ID (e.g., MI3946)" 
                 className="pl-10 h-12 text-lg font-mono uppercase tracking-wider shadow-sm"
               />
             </div>
@@ -91,7 +91,7 @@ export default function DoctorPortal() {
                   </div>
                   <div className="flex justify-between border-b pb-2">
                     <span className="text-textMuted">Origin</span>
-                    <span className="font-medium">West Bengal</span>
+                    <span className="font-medium">Maharashtra</span>
                   </div>
                   <div className="flex justify-between border-b pb-2">
                     <span className="text-textMuted">Pref. Language</span>
@@ -132,7 +132,7 @@ export default function DoctorPortal() {
                       </div>
                     </CardHeader>
                     <CardContent>
-                      <p className="text-sm mb-2 text-textMuted">Govt Hospital Ernakulam • Dr. Anoop M</p>
+                      <p className="text-sm mb-2 text-textMuted">Govt Hospital Delhi • Dr. Anoop M</p>
                       <div className="bg-slate-50 p-3 rounded-md text-sm border">
                         <p className="font-medium mb-1">Prescription:</p>
                         <ul className="list-disc list-inside space-y-1 text-textMuted">

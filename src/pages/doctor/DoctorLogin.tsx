@@ -3,8 +3,8 @@ import { useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '../../components/ui/card';
-import { HeartPulse, ArrowLeft, Stethoscope } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardFooter } from '../../components/ui/card';
+import { ArrowLeft, Stethoscope } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function DoctorLogin() {

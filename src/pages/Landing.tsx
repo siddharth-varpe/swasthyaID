@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../components/layout/Header';
 import { motion } from 'framer-motion';
@@ -24,7 +23,7 @@ export default function Landing() {
                 <span className="text-accent-soft">Everywhere You Go</span>
               </h1>
               <p className="text-lg md:text-xl text-blue-100 max-w-2xl mx-auto font-body">
-                SwasthyaID empowers migrant workers in Kerala with portable, secure, and multilingual digital health records accessible seamlessly at any clinic or hospital.
+                SwasthyaID empowers citizens across India with portable, secure, and multilingual digital health records accessible seamlessly at any clinic or hospital.
               </p>
             </motion.div>
 
@@ -38,7 +37,7 @@ export default function Landing() {
                 Get Your Health ID
               </Link>
               <Link to="/worker/login" className="w-full sm:w-auto px-8 py-3 rounded-xl bg-white/10 text-white font-medium hover:bg-white/20 transition-all backdrop-blur flex items-center justify-center">
-                Worker Login
+                Citizen Login
               </Link>
             </motion.div>
           </div>
@@ -48,8 +47,8 @@ export default function Landing() {
         <section className="w-full py-16 bg-white border-b">
           <div className="container px-4 md:px-6 grid gap-8 sm:grid-cols-3 text-center">
             <div className="space-y-2">
-              <h3 className="text-4xl font-heading font-bold text-primary">4.8M+</h3>
-              <p className="text-textMuted">Workers Protected</p>
+              <div className="text-3xl font-bold font-mono">1.4B+</div>
+              <div className="text-blue-200">Registered Citizens</div>
             </div>
             <div className="space-y-2">
               <h3 className="text-4xl font-heading font-bold text-success">100%</h3>

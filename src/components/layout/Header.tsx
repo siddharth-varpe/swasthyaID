@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import { HeartPulse, Globe } from 'lucide-react';
 
@@ -16,7 +15,7 @@ export default function Header() {
             <span>English</span>
           </button>
           <div className="hidden md:flex space-x-2 border-l pl-4">
-            <Link to="/worker/login" className="text-sm font-medium hover:bg-slate-100 px-3 py-2 rounded-md transition-colors">Worker Login</Link>
+            <Link to="/worker/login" className="text-sm font-medium hover:text-accent font-body transition-colors">Citizen</Link>
             <Link to="/doctor/login" className="text-sm font-medium hover:bg-slate-100 px-3 py-2 rounded-md transition-colors">Doctor Login</Link>
             <Link to="/admin/login" className="text-sm font-medium hover:bg-slate-100 px-3 py-2 rounded-md transition-colors">Admin Login</Link>
           </div>
